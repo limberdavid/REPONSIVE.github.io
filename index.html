@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMBER · Imágenes Responsive Ultra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-header">
+    <h1>LIMBER</h1>
+    <p>Ejercicio 5 · Imágenes Responsive (Nivel Ultra)</p>
+
+    <div class="controls">
+        <button onclick="toggleTheme()">🌗 Tema</button>
+        <button onclick="toggleBorders()">✨ Bordes</button>
+    </div>
+</header>
+
+<div class="resolution">
+    <span id="res"></span>
+</div>
+
+<main class="container">
+
+    <!-- 1. SRCSET -->
+    <section class="card reveal">
+        <h2>1. Srcset & Sizes</h2>
+        <p>El navegador elige la imagen más eficiente según el tamaño de pantalla.</p>
+
+        <img 
+            src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=400"
+            srcset="
+                https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=400 400w,
+                https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800 800w,
+                https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=1200 1200w
+            "
+            sizes="(max-width: 600px) 100vw,
+                   (max-width: 900px) 50vw,
+                   33vw"
+            alt="Carretera en el desierto"
+            class="responsive-img fancy"
+            loading="lazy"
+        >
+    </section>
+
+    <!-- 2. PICTURE -->
+    <section class="card reveal">
+        <h2>2. Picture · Art Direction</h2>
+
+        <picture>
+            <source 
+                media="(min-width: 1024px)"
+                srcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1400">
+            <source 
+                media="(min-width: 768px)"
+                srcset="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900">
+            <img 
+                src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500"
+                alt="Ciudad nocturna"
+                class="responsive-img fancy"
+                loading="lazy">
+        </picture>
+    </section>
+
+    <!-- 3. BACKGROUND -->
+    <section class="card reveal">
+        <h2>3. Background Responsive (CSS)</h2>
+
+        <div class="hero-background">
+            <h3>Hero LIMBER</h3>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© LIMBER · Responsive Mastery</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
